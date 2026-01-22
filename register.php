@@ -10,8 +10,7 @@ if (
     isset($_POST['email']) &&
     isset($_POST['password']) &&
     isset($_POST['user_type']) &&
-    isset($_POST['room_number']) &&
-    isset($_POST['hostel_name'])
+    isset($_POST['room_number']) 
 ) {
 
     $name = trim($_POST['name']);
@@ -20,7 +19,6 @@ if (
     $password = $_POST['password'];
     $user_type = trim($_POST['user_type']);
     $room_number = trim($_POST['room_number']);
-    $hostel_name = trim($_POST['hostel_name']);
 
     // -------- Email Validation --------
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -65,10 +63,10 @@ if (
 
     // -------- Insert user into DB --------
     $stmt = $conn->prepare("
-        INSERT INTO users (name, phone, email, password, user_type, room_number, hostel_name) 
+        INSERT INTO users (name, phone, email, password, user_type, room_number) 
         VALUES (?, ?, ?, ?, ?, ?, ?)
     ");
-    $stmt->bind_param("sssssss", $name, $phone, $email, $password, $user_type, $room_number, $hostel_name);
+    $stmt->bind_param("sssssss", $name, $phone, $email, $password, $user_type, $room_number);
 
     if ($stmt->execute()) {
         $response['status'] = "success";
